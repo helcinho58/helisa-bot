@@ -119,8 +119,8 @@ async function executeTool(name, args, patientData) {
  * Processa a mensagem do paciente com Helisa.
  */
 async function processMessage({ sessionId, userText, patientData }) {
-  const systemPrompt = getSystemPrompt(patientData);
   const history = memory.getHistory(sessionId);
+  const systemPrompt = getSystemPrompt({ ...patientData, hasHistory: history.length > 0 });
 
   // Monta a lista de mensagens para o modelo
   const messages = [
